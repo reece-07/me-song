@@ -305,7 +305,7 @@ export async function searchBangumiSubjects(
 
 function toBangumiRequestHeaders() {
   return {
-    "User-Agent": BANGUMI_USER_AGENT || "My9/4.0",
+    "User-Agent": BANGUMI_USER_AGENT || "MeSong/4.0",
     Accept: "application/json",
     "Content-Type": "application/json",
     ...(BANGUMI_ACCESS_TOKEN ? { Authorization: `Bearer ${BANGUMI_ACCESS_TOKEN}` } : {}),

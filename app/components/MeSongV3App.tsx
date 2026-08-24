@@ -234,8 +234,8 @@ function toSearchFailureMessage(kind: SubjectKind, error?: string) {
   return error || "搜索失败，请稍后再试";
 }
 
-function canUseItunesBrowserFallback(kind: SubjectKind, error?: string) {
-  return (kind === "song" || kind === "album") && error?.startsWith("iTunes search failed:");
+function canUseItunesBrowserFallback(kind: SubjectKind) {
+  return kind === "song" || kind === "album";
 }
 
 function buildSearchClientCacheKey(kind: SubjectKind, query: string) {
@@ -303,19 +303,19 @@ function writeSearchClientCacheToSession(cache: Map<string, SearchClientCacheEnt
   }
 }
 
-interface My9V3AppProps {
+interface MeSongV3AppProps {
   kind: SubjectKind;
   initialShareId?: string | null;
   initialShareData?: InitialReadonlyShareData | null;
   readOnlyShare?: boolean;
 }
 
-export default function My9V3App({
+export default function MeSongV3App({
   kind,
   initialShareId = null,
   initialShareData = null,
   readOnlyShare = false,
-}: My9V3AppProps) {
+}: MeSongV3AppProps) {
   const router = useRouter();
   const pathname = usePathname();
   const kindMeta = useMemo(() => getSubjectKindMeta(kind), [kind]);
@@ -652,7 +652,7 @@ export default function My9V3App({
       };
 
       if (!response.ok || !json?.ok) {
-        if (canUseItunesBrowserFallback(kind, json?.error)) {
+        if (canUseItunesBrowserFallback(kind)) {
           const fallbackResponse = await searchItunesInBrowser(normalizedQuery, kind);
           if (fallbackResponse) {
             await applySearchResponse(fallbackResponse);

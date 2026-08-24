@@ -30,7 +30,7 @@ function buildFileName(title: string) {
     .replace(/[\\/:*?"<>|]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-  return sanitized ? `${sanitized}.png` : "my9-custom.png";
+  return sanitized ? `${sanitized}.png` : "me-song-custom.png";
 }
 
 function resolveCustomModeUrl() {

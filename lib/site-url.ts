@@ -1,4 +1,4 @@
-const DEFAULT_SITE_URL = "https://my9.shatranj.space";
+const DEFAULT_SITE_URL = "http://localhost:3000";
 
 function normalizeSiteUrl(value: string | null | undefined): string {
   if (typeof value !== "string") {

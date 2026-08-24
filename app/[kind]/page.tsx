@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import My9V3App from "@/app/components/My9V3App";
+import MeSongV3App from "@/app/components/MeSongV3App";
 import { SUBJECT_KIND_ORDER, getSubjectKindMeta, parseSubjectKind } from "@/lib/subject-kind";
 
 export const dynamicParams = false;
@@ -41,5 +41,5 @@ export default async function SubjectKindPage({
     notFound();
   }
 
-  return <My9V3App kind={kind} />;
+  return <MeSongV3App kind={kind} />;
 }

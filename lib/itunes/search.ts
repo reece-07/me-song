@@ -205,7 +205,7 @@ function createItunesRequestHeaders(): HeadersInit {
   };
 
   if (typeof window === "undefined") {
-    headers["User-Agent"] = "Mozilla/5.0 (compatible; My9/1.0; +https://my9.shatranj.space)";
+    headers["User-Agent"] = "Mozilla/5.0 (compatible; MeSong/1.0)";
   }
 
   return headers;

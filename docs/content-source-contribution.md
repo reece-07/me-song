@@ -12,7 +12,7 @@
 | kind 元数据 | `lib/subject-kind.ts` | 新增 kind、统一 `selectionUnit`、标题生成函数 |
 | 搜索返回类型 | `lib/share/types.ts` | `source` 联合类型新增 `"itunes"` |
 | 分享入库与恢复 | `app/api/share/route.ts`、`lib/share/compact.ts` | 透传并压缩 `storeUrls`（外链） |
-| 主界面与只读页 | `app/components/My9V3App.tsx`、`My9Readonly*` | 标题/文案单位适配、解析新 `source` |
+| 主界面与只读页 | `app/components/MeSongV3App.tsx`、`MeSongReadonly*` | 标题/文案单位适配、解析新 `source` |
 | 条目外链与来源标识 | `SelectedGamesList.tsx`、`ReadonlySelectedGamesList.tsx`、`TrendsClientPage.tsx` | song/album 跳转 Apple Music，显示来源标签 |
 | 页脚归因与图标 | `components/layout/SiteFooter.tsx`、`components/subject/SubjectKindIcon.tsx` | 新来源归因展示、kind 图标 |
 | 分享图文案 | `utils/image/exportShareImage.ts` | 标题从“九部”切到按单位动态生成 |

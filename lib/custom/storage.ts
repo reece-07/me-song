@@ -1,6 +1,6 @@
 import { CustomDraftSnapshot, normalizeCustomEntries } from "@/lib/custom/types";
 
-const DB_NAME = "my9-custom-local";
+const DB_NAME = "me-song-custom-local";
 const DB_VERSION = 1;
 const STORE_NAME = "drafts";
 const DRAFT_KEY = "custom-draft:v1";

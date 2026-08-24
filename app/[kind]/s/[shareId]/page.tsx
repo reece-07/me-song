@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
-import My9ReadonlyApp from "@/app/components/My9ReadonlyApp";
-import My9ReadonlyPage, { type InitialReadonlyShareData } from "@/app/components/My9ReadonlyPage";
+import MeSongReadonlyApp from "@/app/components/MeSongReadonlyApp";
+import MeSongReadonlyPage, { type InitialReadonlyShareData } from "@/app/components/MeSongReadonlyPage";
 import { isCanonicalShareId, normalizeShareId } from "@/lib/share/id";
 import { getShare } from "@/lib/share/storage";
 import { getSubjectKindShareTitle, parseSubjectKind } from "@/lib/subject-kind";
@@ -65,8 +65,8 @@ export default async function ShareReadonlyPage({
   }
 
   if (!initialShareData) {
-    return <My9ReadonlyApp kind={kind} initialShareId={shareId} initialShareData={null} />;
+    return <MeSongReadonlyApp kind={kind} initialShareId={shareId} initialShareData={null} />;
   }
 
-  return <My9ReadonlyPage kind={kind} shareId={shareId} initialShareData={initialShareData} />;
+  return <MeSongReadonlyPage kind={kind} shareId={shareId} initialShareData={initialShareData} />;
 }

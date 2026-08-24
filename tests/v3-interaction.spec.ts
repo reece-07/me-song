@@ -620,7 +620,7 @@ test.describe("v3 interaction", () => {
     expect(searchRequestCount).toBe(1);
   });
 
-  test("单曲搜索在站内 iTunes 代理失败时会走浏览器直连兜底", async ({ page }) => {
+  test("单曲搜索在站内 iTunes 代理出错时会走浏览器直连兜底", async ({ page }) => {
     await page.unroute(/\/api\/subjects\/search\?/);
     await page.route(/\/api\/subjects\/search\?/, async (route) => {
       await route.fulfill({
@@ -632,7 +632,7 @@ test.describe("v3 interaction", () => {
           kind: "song",
           items: [],
           noResultQuery: "love story",
-          error: "iTunes search failed: 429",
+          error: "fetch failed",
         }),
       });
     });
@@ -1165,7 +1165,7 @@ test.describe("v3 interaction", () => {
       const g = window as typeof window & { __MY9_LAST_DOWNLOAD_NAME__?: string };
       return g.__MY9_LAST_DOWNLOAD_NAME__ || "";
     });
-    expect(downloadName).toBe("my9-custom-test.png");
+    expect(downloadName).toBe("me-song-custom-test.png");
 
     await page.getByRole("button", { name: "我知道了" }).click();
     await expect(page.getByRole("heading", { name: "使用须知" })).toHaveCount(0);

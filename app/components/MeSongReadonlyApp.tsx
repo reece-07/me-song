@@ -38,17 +38,17 @@ function normalizeGamesForState(games?: Array<ShareGame | null>) {
   return cloneGames(games);
 }
 
-interface My9ReadonlyAppProps {
+interface MeSongReadonlyAppProps {
   kind: SubjectKind;
   initialShareId: string;
   initialShareData?: InitialReadonlyShareData | null;
 }
 
-export default function My9ReadonlyApp({
+export default function MeSongReadonlyApp({
   kind,
   initialShareId,
   initialShareData = null,
-}: My9ReadonlyAppProps) {
+}: MeSongReadonlyAppProps) {
   const router = useRouter();
   const kindMeta = useMemo(() => getSubjectKindMeta(kind), [kind]);
   const shareTitle = useMemo(() => getSubjectKindShareTitle(kind), [kind]);

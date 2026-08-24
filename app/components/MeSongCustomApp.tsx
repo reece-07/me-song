@@ -44,7 +44,7 @@ type DraftSnapshot = {
 };
 
 const CREATOR_STORAGE_KEY = "my-nine-creator:v1";
-const CUSTOM_LOCAL_NOTICE_SEEN_KEY = "my9-custom-local-notice:v1";
+const CUSTOM_LOCAL_NOTICE_SEEN_KEY = "me-song-custom-local-notice:v1";
 
 async function copyText(value: string) {
   if (navigator.clipboard?.writeText) {
@@ -63,7 +63,7 @@ async function copyText(value: string) {
   document.body.removeChild(textarea);
 }
 
-export default function My9CustomApp() {
+export default function MeSongCustomApp() {
   const router = useRouter();
 
   const [entries, setEntries] = useState<Array<CustomEntry | null>>(createEmptyCustomEntries);
@@ -447,7 +447,7 @@ export default function My9CustomApp() {
     setTestingDownload(true);
     try {
       const blob = await generateLocalTestImageBlob();
-      downloadBlob(blob, "my9-custom-test.png");
+      downloadBlob(blob, "me-song-custom-test.png");
       setLocalNoticeStatus({ kind: "success", message: "测试图片已触发下载。如果你能正常保存它，当前环境通常可用。" });
     } catch {
       setLocalNoticeStatus({ kind: "error", message: "测试下载失败。建议复制当前页面链接并改用系统浏览器。" });

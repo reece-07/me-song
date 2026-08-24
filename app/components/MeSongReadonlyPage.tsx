@@ -14,13 +14,17 @@ export type InitialReadonlyShareData = {
   games: Array<ShareGame | null>;
 };
 
-interface My9ReadonlyPageProps {
+interface MeSongReadonlyPageProps {
   kind: SubjectKind;
   shareId: string;
   initialShareData: InitialReadonlyShareData;
 }
 
-export default function My9ReadonlyPage({ kind, shareId, initialShareData }: My9ReadonlyPageProps) {
+export default function MeSongReadonlyPage({
+  kind,
+  shareId,
+  initialShareData,
+}: MeSongReadonlyPageProps) {
   const kindMeta = getSubjectKindMeta(kind);
   const shareTitle = getSubjectKindShareTitle(kind);
   const games = initialShareData.games;
